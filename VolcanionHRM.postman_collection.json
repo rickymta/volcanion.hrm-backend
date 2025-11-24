@@ -1,0 +1,899 @@
+{
+	"info": {
+		"_postman_id": "volcanion-hrm-api-collection",
+		"name": "Volcanion HRM API",
+		"description": "Complete API collection for Volcanion HRM system including authentication, employee management, and advanced HR features",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "volcanion-hrm"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"admin\",\n  \"password\": \"Admin@123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "auth", "login"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Refresh Token",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/refresh",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "auth", "refresh"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Shifts",
+			"item": [
+				{
+					"name": "Get All Shifts",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/shifts?activeOnly=true&type=Morning",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "shifts"],
+							"query": [
+								{
+									"key": "activeOnly",
+									"value": "true"
+								},
+								{
+									"key": "type",
+									"value": "Morning"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Shift By ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/shifts/{{shiftId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "shifts", "{{shiftId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Shift",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Morning Shift\",\n  \"code\": \"SHIFT_MORNING\",\n  \"type\": \"Morning\",\n  \"startTime\": \"08:00:00\",\n  \"endTime\": \"17:00:00\",\n  \"breakDuration\": \"01:00:00\",\n  \"lateGracePeriod\": 15,\n  \"earlyLeaveGracePeriod\": 15\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/shifts",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "shifts"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Shift",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"{{shiftId}}\",\n  \"startTime\": \"08:30:00\",\n  \"endTime\": \"17:30:00\",\n  \"breakDuration\": \"01:00:00\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/shifts/{{shiftId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "shifts", "{{shiftId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Shift",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/shifts/{{shiftId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "shifts", "{{shiftId}}"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Overtime",
+			"item": [
+				{
+					"name": "Get Pending Overtime",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/overtime/pending",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "overtime", "pending"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Overtime Record",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"employeeId\": \"{{employeeId}}\",\n  \"date\": \"2025-11-24\",\n  \"startTime\": \"18:00:00\",\n  \"endTime\": \"20:00:00\",\n  \"type\": \"Weekday\",\n  \"reason\": \"Project deadline\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/overtime",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "overtime"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Approve Overtime",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"{{overtimeId}}\",\n  \"approvedBy\": \"{{userId}}\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/overtime/{{overtimeId}}/approve",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "overtime", "{{overtimeId}}", "approve"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Reject Overtime",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"{{overtimeId}}\",\n  \"approvedBy\": \"{{userId}}\",\n  \"rejectionReason\": \"Not authorized\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/overtime/{{overtimeId}}/reject",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "overtime", "{{overtimeId}}", "reject"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Recruitment",
+			"item": [
+				{
+					"name": "Get Candidates",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/recruitment/candidates?status=New&page=1&pageSize=20",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "recruitment", "candidates"],
+							"query": [
+								{
+									"key": "status",
+									"value": "New"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "20"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Candidate",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"fullName\": \"John Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"phoneNumber\": \"+84901234567\",\n  \"appliedPosition\": \"Software Engineer\",\n  \"source\": \"LinkedIn\",\n  \"resumePath\": \"/resumes/john-doe.pdf\",\n  \"expectedSalary\": 2000,\n  \"yearsOfExperience\": 3\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/recruitment/candidates",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "recruitment", "candidates"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Candidate Status",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"{{candidateId}}\",\n  \"status\": \"Screening\",\n  \"currentStage\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/recruitment/candidates/{{candidateId}}/status",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "recruitment", "candidates", "{{candidateId}}", "status"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Schedule Interview",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"candidateId\": \"{{candidateId}}\",\n  \"type\": \"Technical\",\n  \"scheduledDate\": \"2025-11-25\",\n  \"startTime\": \"10:00:00\",\n  \"endTime\": \"11:00:00\",\n  \"location\": \"Meeting Room A\",\n  \"meetingLink\": \"https://meet.google.com/xxx-yyyy-zzz\",\n  \"interviewerIds\": [\"{{interviewerId1}}\", \"{{interviewerId2}}\"],\n  \"notes\": \"Technical interview for Software Engineer position\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/recruitment/interviews",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "recruitment", "interviews"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Complete Interview",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"{{interviewId}}\",\n  \"feedback\": \"Strong technical skills, good communication\",\n  \"technicalScore\": 4,\n  \"communicationScore\": 5,\n  \"culturalFitScore\": 4,\n  \"overallScore\": 4,\n  \"result\": \"Passed\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/recruitment/interviews/{{interviewId}}/complete",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "recruitment", "interviews", "{{interviewId}}", "complete"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Performance",
+			"item": [
+				{
+					"name": "Get Employee Reviews",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/performance/reviews/employee/{{employeeId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "performance", "reviews", "employee", "{{employeeId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Performance Review",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"employeeId\": \"{{employeeId}}\",\n  \"reviewerId\": \"{{reviewerId}}\",\n  \"period\": \"Quarterly\",\n  \"year\": 2025,\n  \"quarter\": 4\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/performance/reviews",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "performance", "reviews"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Submit Review",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"{{reviewId}}\",\n  \"productivityScore\": 4,\n  \"qualityScore\": 5,\n  \"teamworkScore\": 4,\n  \"leadershipScore\": 3,\n  \"initiativeScore\": 4,\n  \"strengths\": \"Excellent technical skills and team collaboration\",\n  \"weaknesses\": \"Could improve on leadership initiatives\",\n  \"goals\": \"Lead a small team project in next quarter\",\n  \"comments\": \"Overall strong performance\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/performance/reviews/{{reviewId}}/submit",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "performance", "reviews", "{{reviewId}}", "submit"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Employee KPIs",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/performance/kpis/employee/{{employeeId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "performance", "kpis", "employee", "{{employeeId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create KPI",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"employeeId\": \"{{employeeId}}\",\n  \"performanceReviewId\": \"{{reviewId}}\",\n  \"name\": \"Complete 10 projects\",\n  \"category\": \"Productivity\",\n  \"unit\": \"Count\",\n  \"description\": \"Successfully complete and deliver 10 projects\",\n  \"targetValue\": 10,\n  \"weight\": 30,\n  \"startDate\": \"2025-10-01\",\n  \"endDate\": \"2025-12-31\",\n  \"createdBy\": \"{{userId}}\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/performance/kpis",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "performance", "kpis"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update KPI Progress",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"{{kpiId}}\",\n  \"actualValue\": 7\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/performance/kpis/{{kpiId}}/progress",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "performance", "kpis", "{{kpiId}}", "progress"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Contracts",
+			"item": [
+				{
+					"name": "Get Employee Contracts",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/contracts/employee/{{employeeId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "contracts", "employee", "{{employeeId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Contract",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"employeeId\": \"{{employeeId}}\",\n  \"contractNumber\": \"CTR-2025-001\",\n  \"type\": \"Indefinite\",\n  \"startDate\": \"2025-12-01\",\n  \"endDate\": null,\n  \"baseSalary\": 2000,\n  \"terms\": \"Standard employment terms\",\n  \"filePath\": \"/contracts/CTR-2025-001.pdf\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/contracts",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "contracts"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Terminate Contract",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"{{contractId}}\",\n  \"terminationDate\": \"2025-12-31\",\n  \"reason\": \"Employee resignation\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/contracts/{{contractId}}/terminate",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "contracts", "{{contractId}}", "terminate"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Documents",
+			"item": [
+				{
+					"name": "Get Employee Documents",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/documents/employee/{{employeeId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "documents", "employee", "{{employeeId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Upload Document",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"employeeId\": \"{{employeeId}}\",\n  \"type\": \"Identification\",\n  \"title\": \"National ID Card\",\n  \"filePath\": \"/documents/id-card.pdf\",\n  \"fileName\": \"id-card.pdf\",\n  \"fileSize\": 1024000,\n  \"description\": \"National identification card\",\n  \"expiryDate\": \"2030-12-31\",\n  \"uploadedBy\": \"{{userId}}\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/documents",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "documents"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Verify Document",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"{{documentId}}\",\n  \"verifiedBy\": \"{{userId}}\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/documents/{{documentId}}/verify",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "documents", "{{documentId}}", "verify"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Payroll",
+			"item": [
+				{
+					"name": "Get Payroll Components",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/payroll/components",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "payroll", "components"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Payroll Component",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"code\": \"BASIC_SALARY\",\n  \"name\": \"Basic Salary\",\n  \"type\": \"Earning\",\n  \"calculationType\": \"Fixed\",\n  \"value\": 1000,\n  \"isTaxable\": true,\n  \"isStatutory\": false,\n  \"description\": \"Base monthly salary\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/payroll/components",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "payroll", "components"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Audit Logs",
+			"item": [
+				{
+					"name": "Get Audit Logs",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/auditlogs?userId={{userId}}&entityName=Employee&type=Update&page=1&pageSize=20",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "auditlogs"],
+							"query": [
+								{
+									"key": "userId",
+									"value": "{{userId}}"
+								},
+								{
+									"key": "entityName",
+									"value": "Employee"
+								},
+								{
+									"key": "type",
+									"value": "Update"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "20"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://localhost:7001",
+			"type": "string"
+		},
+		{
+			"key": "accessToken",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "refreshToken",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "userId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "employeeId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "shiftId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "overtimeId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "candidateId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "interviewId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "reviewId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "kpiId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "contractId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "documentId",
+			"value": "",
+			"type": "string"
+		}
+	]
+}

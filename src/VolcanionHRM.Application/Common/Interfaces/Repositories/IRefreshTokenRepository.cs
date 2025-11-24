@@ -1,0 +1,9 @@
+using VolcanionHRM.Domain.Entities;
+
+namespace VolcanionHRM.Application.Common.Interfaces.Repositories;
+
+public interface IRefreshTokenRepository : IRepository<RefreshToken>
+{
+    Task<RefreshToken?> GetByTokenAsync(string token, CancellationToken cancellationToken = default);
+    Task<IEnumerable<RefreshToken>> GetActiveByUserIdAsync(Guid userId, CancellationToken cancellationToken = default);
+}
